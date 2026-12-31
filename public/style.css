@@ -66,3 +66,17 @@ h1{filter:drop-shadow(0 4px 18px #ff4d8d66)}
 @keyframes fly{to{opacity:0;transform:translateY(-55px)}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.confetti,.float{display:none}}
+
+/* v3 */
+h1{animation:shine 6s linear infinite;background-size:200% 100%;background-image:linear-gradient(90deg,var(--gold),var(--a),var(--b),var(--gold))}
+@keyframes shine{to{background-position:-200% 0}}
+.pic{background:linear-gradient(110deg,#221d40 35%,var(--r,#8b5cf6) 50%,#221d40 65%);background-size:250% 100%;animation:shimmer 1.6s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+.card{box-shadow:0 10px 30px -14px var(--r);will-change:transform}
+.card>b{font-family:Bangers,cursive;letter-spacing:1px;font-size:20px}
+.card>.pow,.card em{z-index:2}
+progress{width:min(280px,80%);height:8px;accent-color:var(--a)}
+#imgs{opacity:.8}
+.bar{height:6px;border-radius:9px;background:#0007;overflow:hidden}
+.bar u{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--gold));transition:width .6s}
+button:active{transform:scale(.96)}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

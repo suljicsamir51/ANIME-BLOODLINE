@@ -1,7 +1,9 @@
 // Line: Name|Anime|Power|Effects|Ability name|Image URL (optional, overrides the automatic image). Effects are described in public/fx.js
 // S shields the family, R revives, B15 bonus, M15 hurts a rival, X multiplies self, G gamble (0 or x2), C copies the strongest
 const data={
-mother:`Kushina Uzumaki|Naruto|84|S1 H4|Red Chains|
+mother:`Rei Todoroki|My Hero Academia|72|S1 H4|Ice Wall|
+Nana Shimura|My Hero Academia|82|R1 F4|One For All|
+Kushina Uzumaki|Naruto|84|S1 H4|Red Chains|
 Yor Forger|Spy x Family|91|At W10|Princess of Thorns|
 Carla Yeager|Attack on Titan|35|Q45|A Mother's Sacrifice|
 Chi-Chi|Dragon Ball|66|W25 B12|Frying Pan of Justice|
@@ -14,14 +16,15 @@ Portgas D. Rouge|One Piece|50|S1 Q25|20 Months|
 Inko Midoriya|My Hero Academia|40|H9|Cheering On|
 Mitsuki Bakugo|My Hero Academia|63|M14 H3|Screaming Fit|
 Ragyo Kiryuin|Kill la Kill|94|Y K1|Life Fibers|
-Masako Nakamura|Naruto|52|G B8|Luck or Trouble|
+Atsuko Urameshi|Yu Yu Hakusho|52|G B8|Luck or Trouble|
 Kie Kamado|Demon Slayer|38|H6 B10|Warm Home|
 Retsu Unohana|Bleach|95|R1 W20|Minazuki|
 Masaki Kurosaki|Bleach|70|S2|Quincy Shield|
 Izumi Curtis|Fullmetal Alchemist|88|Ar H4|Just a Housewife|
 Boa Hancock|One Piece|90|N M10|Love-Love Beam|
 Android 18|Dragon Ball|92|T25|Energy Disc|`,
-father:`Goku|Dragon Ball|99|M12 F4|Off to Train|
+father:`Hiashi Hyuga|Naruto|79|N F3|Eight Trigrams|
+Goku|Dragon Ball|99|M12 F4|Off to Train|
 Vegeta|Dragon Ball|97|At L20|Final Flash|
 Minato Namikaze|Naruto|95|I S1 W15|Yellow Flash|
 Shou Tucker|Fullmetal Alchemist|20|D B45|Chimera|
@@ -38,15 +41,17 @@ Whitebeard|One Piece|97|S2 H3|Those Are My Children|
 Maes Hughes|Fullmetal Alchemist|55|P20 H4|Daughter Photos|
 Tanjuro Kamado|Demon Slayer|72|S1 F6|Dance of Fire|
 Fugaku Uchiha|Naruto|80|P15 S1|Clan Pride|
-Genya Takahashi|Yu Yu Hakusho|50|G W20|Drunken Luck|
+Genma Saotome|Ranma|50|G W20|Panda Gamble|
 Toji Fushiguro|Jujutsu Kaisen|93|N At|Sorcerer Killer|
-Sukehiro Ryuu|Jujutsu Kaisen|42|G M10|Dice of Fate|`,
-sister:`Nezuko Kamado|Demon Slayer|86|I F8|Blood Fire|
+Jiraiya|Naruto|78|G M10|Toad Gamble|`,
+sister:`Tatsumaki|One Punch Man|93|W25|Psychic Storm|
+Fubuki|One Punch Man|68|P20 S1|Blizzard Group|
+Nezuko Kamado|Demon Slayer|86|I F8|Blood Fire|
 Nina Tucker|Fullmetal Alchemist|12|D V20|Let's Play|
 Anya Forger|Spy x Family|25|N L35|Mind Reader|
 Mikasa Ackerman|Attack on Titan|94|S1 F5|The Protector|
 Hinata Hyuga|Naruto|76|W30|Gentle Fist|
-Gabimaru Yui|Hell's Paradise|58|L30 H3|Faith|
+Shinobu Kocho|Demon Slayer|79|L30 H3|Wisteria Poison|
 Historia Reiss|Attack on Titan|55|H8 L15|The Queen|
 Nami|One Piece|70|T20 B10|Treasure Theft|
 Orihime Inoue|Bleach|62|R1 S1|Rejecting Fate|
@@ -61,7 +66,8 @@ Frieren|Frieren|96|X150 I|A Thousand Years|
 Rem|Re:Zero|84|S1 V12|Demon Mode|
 Asuka Langley|Evangelion|73|X180 L10|Unit 02|
 Yumeko Jabami|Kakegurui|60|G G|All In|`,
-brother:`Sasuke Uchiha|Naruto|95|K1 At At|Revenge|
+brother:`Shoto Todoroki|My Hero Academia|86|M10 W15|Half-Cold Half-Hot|
+Sasuke Uchiha|Naruto|95|K1 At At|Revenge|
 Itachi Uchiha|Naruto|96|N I|Susanoo|
 Alphonse Elric|Fullmetal Alchemist|82|S1 R1|Armor|
 Edward Elric|Fullmetal Alchemist|85|R2 W10|Human Transmutation|

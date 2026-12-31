@@ -2,6 +2,7 @@ const express=require("express"),http=require("http"),{Server}=require("socket.i
 const roster=require("./roster"),battle=require("./battle");
 const app=express(),server=http.createServer(app),io=new Server(server);
 app.use(express.static("public"));
+app.get("/roster",(q,res)=>res.json(roster.map(c=>[c.name,c.image,c.anime])));
 const rooms={},ROLES=["mother","father","sister","brother"];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;};
 const turnOf=r=>r.round%2?3-r.turn:r.turn;
@@ -14,14 +15,16 @@ function take(code,c){const r=rooms[code];c.taken=true;
  r.players[turnOf(r)].family.push({...c,taken:undefined});
  if(++r.turn===4){r.turn=0;if(++r.round===4){r.round=3;r.result=battle(r.players);}else deal(r);}
  send(code);}
-function bot(code){const r=rooms[code];if(!r.started||r.result||r.timer||!r.players[turnOf(r)].bot)return;
- r.timer=setTimeout(()=>{r.timer=null;take(code,r.options.filter(c=>!c.taken).sort((a,b)=>worth(b,r.players[turnOf(r)])-worth(a,r.players[turnOf(r)]))[0]);},1200);}
+const auto=p=>p.bot||p.away;
+function bot(code){const r=rooms[code];if(!r.started||r.result||r.timer||!auto(r.players[turnOf(r)]))return;
+ r.timer=setTimeout(()=>{r.timer=null;if(!auto(r.players[turnOf(r)]))return;take(code,r.options.filter(c=>!c.taken).sort((a,b)=>worth(b,r.players[turnOf(r)])-worth(a,r.players[turnOf(r)]))[0]);},1200);}
 function start(r){Object.assign(r,{started:true,round:0,turn:0,result:null});r.players.forEach(p=>{p.family=[];p.rerolled=false;});deal(r);}
 io.on("connection",s=>{
  let code,token;
  const me=()=>rooms[code]?.players.findIndex(p=>p.token===token);
- const enter=(c,i)=>{code=c;token=rooms[c].players[i].token;s.join(c);s.emit("joined",{code:c,token,me:i});send(c);};
+ const enter=(c,i)=>{code=c;token=rooms[c].players[i].token;s.join(c);Object.assign(rooms[c].players[i],{sid:s.id,away:false});s.emit("joined",{code:c,token,me:i});send(c);};
  const player=name=>({name:String(name||"Player").slice(0,16),token:Math.random().toString(36).slice(2),family:[]});
+ s.on("disconnect",()=>{const c=code,p=rooms[c]?.players[me()];if(p)setTimeout(()=>{if(p.sid===s.id){p.away=true;bot(c);}},30000);});
  s.on("create",name=>{let c;do c=Math.random().toString(36).slice(2,6).toUpperCase();while(rooms[c]||c.length<4);
   rooms[c]={players:[player(name)],started:false,round:0,turn:0,options:[]};enter(c,0);});
  s.on("join",d=>{const c=String(d?.code||"").toUpperCase(),r=rooms[c];
