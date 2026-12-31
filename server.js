@@ -8,7 +8,7 @@ const turnOf=r=>r.round%2?3-r.turn:r.turn;
 const deal=r=>r.options=shuffle(roster.filter(c=>c.role===ROLES[r.round])).slice(0,4);
 const worth=(c,p)=>c.power+(p.family.some(x=>x.anime===c.anime)?25:0)+c.fx.split(" ").length*8;
 function send(code){const r=rooms[code];if(!r)return;
- io.to(code).emit("state",{code,started:r.started,round:r.round,active:turnOf(r),options:r.options,roster:roster.map(c=>[c.name,c.image]),result:r.result,
+ io.to(code).emit("state",{code,started:r.started,round:r.round,active:turnOf(r),options:r.options,roster:roster.map(c=>[c.name,c.image,c.anime]),result:r.result,
   players:r.players.map(p=>({rerolled:p.rerolled,name:p.name,bot:p.bot,family:p.family}))});bot(code);}
 function take(code,c){const r=rooms[code];c.taken=true;
  r.players[turnOf(r)].family.push({...c,taken:undefined});
