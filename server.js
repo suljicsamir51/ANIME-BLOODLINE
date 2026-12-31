@@ -9,7 +9,7 @@ const turnOf=r=>r.round%2?3-r.turn:r.turn;
 const deal=r=>r.options=shuffle(roster.filter(c=>c.role===ROLES[r.round])).slice(0,4);
 const worth=c=>c.power;
 function send(code){const r=rooms[code];if(!r)return;
- const strip=c=>({id:c.id,role:c.role,name:c.name,anime:c.anime,power:c.power,image:c.image,taken:c.taken});
+ const strip=c=>({id:c.id,role:c.role,name:c.name,anime:c.anime,power:c.power,ability:c.ability,image:c.image,taken:c.taken});
  const state={code,started:r.started,round:r.round,active:turnOf(r),options:r.options.map(strip),result:r.result,
   players:r.players.map(p=>({rerolled:p.rerolled,name:p.name,bot:p.bot,family:p.family.map(strip)}))};
  r.players.forEach((p,me)=>{if(!p.bot&&p.sid)io.to(p.sid).emit("state",{...state,me});});bot(code);}

@@ -21,7 +21,10 @@ Retsu Unohana|Bleach|95|R1 W20|Minazuki|
 Masaki Kurosaki|Bleach|70|S2|Quincy Shield|
 Izumi Curtis|Fullmetal Alchemist|88|Ar H4|Just a Housewife|
 Boa Hancock|One Piece|90|N M10|Love-Love Beam|
-Android 18|Dragon Ball|92|T25|Energy Disc|`,
+Android 18|Dragon Ball|92|T25|Energy Disc|
+Yui Ikari|Evangelion|58||Soul of Unit 01|
+Mikoto Uchiha|Naruto|62||Quiet Strength|
+Lisa Lisa|JoJo|89||Hamon Scarf|`,
 father:`Hiashi Hyuga|Naruto|79|N F3|Eight Trigrams|
 Goku|Dragon Ball|99|M12 F4|Off to Train|
 Vegeta|Dragon Ball|97|At L20|Final Flash|
@@ -42,7 +45,10 @@ Tanjuro Kamado|Demon Slayer|72|S1 F6|Dance of Fire|
 Fugaku Uchiha|Naruto|80|P15 S1|Clan Pride|
 Genma Saotome|Ranma|50|G W20|Panda Gamble|
 Toji Fushiguro|Jujutsu Kaisen|93|N At|Sorcerer Killer|
-Jiraiya|Naruto|78|G M10|Toad Gamble|`,
+Jiraiya|Naruto|78|G M10|Toad Gamble|
+Jotaro Kujo|JoJo|95||Star Platinum|
+Thors|Vinland Saga|94||True Warrior|
+Shikaku Nara|Naruto|70||Shadow Strategy|`,
 sister:`Tatsumaki|One Punch Man|93|W25|Psychic Storm|
 Fubuki|One Punch Man|68|P20 S1|Blizzard Group|
 Nezuko Kamado|Demon Slayer|86|I F8|Blood Fire|
@@ -64,7 +70,10 @@ Makima|Chainsaw Man|98|Z K1|Control|
 Frieren|Frieren|96|X150 I|A Thousand Years|
 Rem|Re:Zero|84|S1 V12|Demon Mode|
 Asuka Langley|Evangelion|73|X180 L10|Unit 02|
-Yumeko Jabami|Kakegurui|60|G G|All In|`,
+Yumeko Jabami|Kakegurui|60|G G|All In|
+Sakura Haruno|Naruto|83||Hundred Healings|
+Fern|Frieren|85||Rapid Zoltraak|
+Maomao|The Apothecary Diaries|42||Poison Tester|`,
 brother:`Shoto Todoroki|My Hero Academia|86|M10 W15|Half-Cold Half-Hot|
 Sasuke Uchiha|Naruto|95|K1 At At|Revenge|
 Itachi Uchiha|Naruto|96|N I|Susanoo|
@@ -85,5 +94,9 @@ Levi Ackerman|Attack on Titan|96|At V6|Blade Vortex|
 Zenitsu Agatsuma|Demon Slayer|67|X200 I|Sleeping Thunder|
 Meliodas|Seven Deadly Sins|94|I Z|Full Counter|
 Denji|Chainsaw Man|78|G R1|Chainsaw|
-Shinji Ikari|Evangelion|28|L50 F8|Get in the Robot|`};
+Shinji Ikari|Evangelion|28|L50 F8|Get in the Robot|
+Naruto Uzumaki|Naruto|95||Shadow Clones|
+Monkey D. Luffy|One Piece|96||Gear Fifth|
+Ichigo Kurosaki|Bleach|93||Bankai|
+Sung Jinwoo|Solo Leveling|94||Arise|`};
 module.exports=Object.entries(data).flatMap(([role,t])=>t.split("\n").map((l,i)=>{const[name,anime,power,fx,ability,image]=l.split("|");return{id:role+i,role,name,anime,power:+power,fx,ability,image:(image||"").trim()}}));

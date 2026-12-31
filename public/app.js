@@ -23,18 +23,18 @@ function sentence(x){const c=S.players[x.who[0]].family[x.who[1]];let t=`${c.nam
  if(x.target){const[vt,vi]=x.target,v=S.players[vt].family[vi];t+=` ${vt===S.me?"your":S.players[vt].name+"’s"} ${v.role}, ${v.name}`;}
  else if(x.who[0]===S.me)t=`Your ${c.role} `+t;return t+"!";}
 function finale(){const x=S.result.steps[step],f=([t,i])=>S.players[t].family[i];
- return`<div class="finale ${x.type}" data-k="f${step}" onclick="next()"><div class="duel">${pic(f(x.who))}${x.target?`<div class="victim">${pic(f(x.target))}</div>`:""}</div><p>${esc(sentence(x))}</p><strong>${x.effect}</strong><button onclick="event.stopPropagation();skip()">Skip to the winner</button></div>`;}
+ return`<div class="finale ${x.type}" data-k="f${step}" onclick="next()"><div class="duel">${pic(f(x.who))}${x.target?`<div class="victim">${pic(f(x.target))}</div>`:""}</div><h2>${esc(x.move)}</h2><p>${esc(sentence(x))}</p><strong>${x.effect}</strong><button onclick="event.stopPropagation();skip()">Skip to the winner</button></div>`;}
 function draw(){if(!S)return;const g=$("game"),host=S.me===0;
  const out=`<button class="leave" onclick="leave()">${sure?"Tap again to leave":"Leave room"}</button>`;
  if(!S.started)return set(g,`${out}<p>Send this code to your friends</p><button class="code" onclick="navigator.clipboard?.writeText(S.code)">${S.code}</button><div class="seats">${[0,1,2,3].map(i=>`<div>${S.players[i]?esc(S.players[i].name):"Waiting…"}</div>`).join("")}</div>${host?`<button onclick="socket.emit('start')">Start game</button><p>Bots take the empty seats.</p>`:"<p>The host starts the game.</p>"}`);
  if(!S.result){const mine=S.active===S.me;
-  return set(g,`${out}<h2>${mine?"Pick your "+S.options[0].role:esc(S.players[S.active].name)+" is picking a "+S.options[0].role}</h2><div class="cards">${S.options.map(c=>`<div class="card ${c.taken?"taken":mine?"can":""}" data-k="${c.id}" ${mine&&!c.taken?`onclick="socket.emit('pick','${c.id}')"`:""}>${pic(c)}<i class="pow">${c.power}</i><b>${esc(c.name)}</b><small>${esc(c.anime)}</small></div>`).join("")}</div>${mine&&!S.players[S.me].rerolled?`<button onclick="socket.emit('reroll')">Swap these cards (once)</button>`:""}${families()}`);}
+  return set(g,`${out}<h2>${mine?"Pick your "+S.options[0].role:esc(S.players[S.active].name)+" is picking a "+S.options[0].role}</h2><div class="cards">${S.options.map(c=>`<div class="card ${c.taken?"taken":mine?"can":""}" data-k="${c.id}" ${mine&&!c.taken?`onclick="socket.emit('pick','${c.id}')"`:""}>${pic(c)}<i class="pow">${c.power}</i><b>${esc(c.name)}</b><small>${esc(c.anime)}</small><em>${esc(c.ability)}</em></div>`).join("")}</div>${mine&&!S.players[S.me].rerolled?`<button onclick="socket.emit('reroll')">Swap these cards (once)</button>`:""}${families()}`);}
  const{steps,final}=S.result,done=step>=steps.length,best=Math.max(...final);
  if(!done)return set(g,out+finale()+families(steps[step]));
  const winners=S.players.filter((p,i)=>final[i]===best).map(p=>p.name).join(" & ");
  set(g,`${out}<h2 class="win">${esc(winners)} wins!</h2>${families(steps.at(-1))}${host?`<button onclick="socket.emit('start')">Play again</button>`:""}<ul class="log">${steps.map(x=>`<li>${esc(sentence(x))}</li>`).join("")}</ul>`);}
 // Images: URL from roster.js first, otherwise looked up on AniList and cached in this browser.
-const ALIAS={"Whitebeard":"Edward Newgate","Big Mom":"Charlotte Linlin","Lelouch":"Lelouch Lamperouge","Goku":"Son Goku","Endeavor":"Enji Todoroki","Gojo Satoru":"Satoru Gojou"};
+const ALIAS={"Whitebeard":"Edward Newgate","Big Mom":"Charlotte Linlin","Lelouch":"Lelouch Lamperouge","Goku":"Son Goku","Endeavor":"Enji Todoroki","Sung Jinwoo":"Jin-Woo Sung","Gojo Satoru":"Satoru Gojou"};
 let IMG={},ok=new Set(),bad=new Set(),loading;
 try{IMG=JSON.parse(localStorage.getItem("afw-img3"))||{};}catch{}
 function img(n,u){const src=u||IMG[n];return src?`<img src="${esc(src)}" alt="" decoding="async" onload="this.animate([{opacity:0},{opacity:1}],350)" referrerpolicy="no-referrer" onerror="this.remove()">`:"";}

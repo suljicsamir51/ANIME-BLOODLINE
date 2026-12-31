@@ -45,3 +45,14 @@ button:active{transform:translate(4px,4px);box-shadow:none}button:focus-visible{
 #imgs{margin-top:20px;font-size:12px;opacity:.7}#msg{color:#c00}
 @media(max-width:640px){.cards{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.card em{display:block;margin-top:6px;padding:3px;border-radius:6px;background:var(--ink);color:var(--sun);font:800 12px "M PLUS Rounded 1c",sans-serif}
+.finale{--c:var(--sun);position:relative;overflow:hidden;border:4px solid #000;border-radius:18px;background:repeating-conic-gradient(from 0deg,#ffffff0d 0 4deg,transparent 4deg 12deg),var(--ink);box-shadow:0 0 0 4px var(--c),0 0 40px var(--c)}
+.finale.k,.finale.w,.finale.a,.finale.o,.finale.h,.finale.m,.finale.e{--c:var(--red)}
+.finale.p,.finale.n,.finale.r{--c:var(--sky)}
+.finale h2{color:var(--c);margin:8px;animation:slam .45s cubic-bezier(.2,1.6,.4,1) both}
+.finale .victim{animation:hit .5s .35s}
+@keyframes slam{from{transform:scale(2.4) rotate(-6deg);opacity:0}}
+@keyframes hit{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
