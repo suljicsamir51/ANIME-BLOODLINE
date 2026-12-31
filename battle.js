@@ -1,43 +1,43 @@
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-const PRI={N:0,I:1,S:1,A:2,Y:2,K:2,D:2,Q:2,R:3,C:5,X:5,G:5,Z:5};
-module.exports=function(players){
- const T=players.map(p=>({name:p.name,shield:0,mod:0,m:p.family.map(c=>({...c,val:c.power,dead:false,dog:false,immune:c.fx.split(" ").includes("I"),mute:false,done:false}))}));
- const score=()=>T.map(t=>Math.max(0,Math.round(t.m.reduce((s,c)=>s+(c.dead?0:c.val),0)+t.mod)));
- const steps=[],snap=(text,t,i)=>steps.push({text,team:t,member:i,scores:score(),teams:T.map(x=>x.m.map(c=>({val:c.val,dead:c.dead,dog:c.dog})))});
- T.forEach((t,ti)=>{const n={};t.m.forEach(c=>n[c.anime]=(n[c.anime]||0)+1);for(const[a,k]of Object.entries(n))if(k>1){const b=[0,0,20,50,100][k];t.mod+=b;snap(`💞 ${t.name}: ${a} bond +${b}`,ti,-1);}});
- const all=T.flatMap((t,ti)=>t.m.map((c,i)=>({t,ti,c,i,p:PRI[c.fx[0]]??4,r:Math.random()}))).sort((a,b)=>a.p-b.p||a.r-b.r);
- for(const{t,ti,c,i}of all){
-  c.done=true;if(c.dead||c.dog)continue;
-  if(c.mute){snap(`🔇 ${c.name}: ${c.ability} was cancelled!`,ti,i);continue;}
-  const foes=()=>T.filter(x=>x!==t).flatMap(x=>x.m.filter(y=>!y.dead&&!y.immune).map(y=>({x,y}))).sort((a,b)=>b.y.val-a.y.val);
-  const block=x=>x.shield>0&&x.shield--;
-  const hit=(e,fn)=>{if(!e)return"no target";if(block(e.x))return`${e.x.name}'s family shield protects ${e.y.name}`;return fn(e.y);};
-  const out=[];
-  for(const o of c.fx.split(" ")){
-   const[,f,num]=o.match(/^([A-Z][a-z]?)(\d*)$/),n=+num,mates=t.m.filter(x=>x!==c&&!x.dead);let m="";
-   if(f==="S"){t.shield+=n;m="🛡 shield";}
-   if(f[0]==="A"){const l=foes(),e=f==="At"?l[0]:f==="Aw"?l.at(-1):pick(l);m=hit(e,y=>(y.dead=true,`💀 ${y.name} is eliminated`));}
-   if(f==="Y")m=hit(foes().find(e=>!e.y.dog),y=>(y.dog=true,y.val=10,`🐶 ${y.name} is now a dog`));
-   if(f==="K"||f==="D")for(let k=0;k<(n||1);k++){const v=pick(t.m.filter(x=>x!==c&&!x.dead));if(!v)break;
-    if(block(t))m+="the shield saves the family ";else if(f==="K"){v.dead=true;m+=`💀 sacrifices ${v.name} `;}else{v.dog=true;v.val=10;m+=`🐶 ${v.name} is now a dog `;}}
-   if(f==="R")for(let k=0;k<n;k++){const v=t.m.find(x=>x.dead&&x!==c)||t.m.find(x=>x.dog);if(!v)break;v.dead=v.dog=false;v.val=v.power;m+=`✨ revives: ${v.name} `;}
-   if(f==="B"){t.mod+=n;m=`family +${n}`;}
-   if(f==="M"){const e=pick(T.filter(x=>x!==t));e.mod-=n;m=`${e.name} −${n}`;}
-   if(f==="X"){c.val=Math.round(c.val*n/100);m=`⚡ power ${c.val}`;}
-   if(f==="G"){c.val=Math.random()<.5?0:c.val*2;m=`🎲 ${c.val}`;}
-   if(f==="C"){c.val=Math.max(c.val,...mates.map(x=>x.val));m=`copy: ${c.val}`;}
-   if(f==="W")m=hit(foes()[0],y=>(y.val=Math.max(0,y.val-n),`${y.name} loses ${n}`));
-   if(f==="T")m=hit(foes()[0],y=>{const k=Math.min(n,y.val);y.val-=k;c.val+=k;return`steals ${k} from ${y.name}`;});
-   if(f==="Z")m=hit(foes()[0],y=>{[c.val,y.val]=[y.val,c.val];return`🔄 swaps with ${y.name}`;});
-   if(f==="H"){[c,...mates].forEach(x=>x.val+=n);m=`each family member +${n}`;}
-   if(f==="E"){T.filter(x=>x!==t).forEach(x=>x.m.forEach(y=>{if(!y.dead&&!y.immune)y.val=Math.max(0,y.val-n);}));m=`🔥 all rivals −${n}`;}
-   const add=f==="P"?n*mates.filter(x=>x.anime===c.anime).length:f==="V"?n*T.flatMap(x=>x.m).filter(x=>x.dead).length:f==="F"?n*mates.length:f==="L"&&score()[ti]<=Math.min(...score())?n:0;
-   if("PVFL".includes(f)){c.val+=add;m=`+${add}`;}
-   if(f==="N"){const e=foes().find(e=>!e.y.done&&!e.y.mute);m=hit(e,y=>(y.mute=true,`🔇 ${y.name} is silenced`));}
-   if(f==="Q"){c.dead=true;t.mod+=n*2;m=`🕯 sacrifice: family +${n*2}`;}
-   if(m)out.push(m.trim());
+// Name: [type, sentence, victim roles]. k=kill h=halve s=steal r=revive b=family bonus x=double self d=dies o=kills own
+const A={};
+const add=(t,list,roles)=>list.split("|").forEach(x=>{const[n,v]=x.split("=");A[n]=[t,v,roles];});
+add("k","Big Mom=just ate","sb");
+add("k","Sasuke Uchiha=just killed|Vegeta=just blasted away|Toji Fushiguro=just assassinated|Makima=just said \"Bang\" to|Light Yagami=wrote down the name of|Levi Ackerman=just sliced up|Killua Zoldyck=just ripped the heart out of|Eren Yeager=just flattened|Silva Zoldyck=was paid to eliminate|Izumi Curtis=just destroyed|Yor Forger=silently took out|Sabo=just crushed|Isshin Kurosaki=just cut down");
+add("h","Goku=accidentally punched|Endeavor=just roasted|Tatsumaki=threw a building at|Hinata Hyuga=blocked the chakra of|Nobara Kugisaki=hammered a nail into|Shoto Todoroki=froze and burned|Portgas D. Ace=set fire to|Boa Hancock=turned to stone|Rukia Kuchiki=froze|Itachi Uchiha=trapped in an illusion|Retsu Unohana=smiled terrifyingly at|Mitsuki Bakugo=screamed at|Illumi Zoldyck=stuck needles into|Meliodas=countered|Shinobu Kocho=poisoned|Nezuko Kamado=burned with blood fire");
+add("s","Nami=just robbed|Android 18=drained the energy of|Lelouch=took control of|Kanao Tsuyuri=copied the moves of|Gendo Ikari=just used|Loid Forger=spied on|Anya Forger=read the mind of|Yumeko Jabami=gambled with and cleaned out|Genma Saotome=freeloaded off|Jiraiya=borrowed money from");
+add("r","Tsunade=healed|Orihime Inoue=brought back|Edward Elric=transmuted back|Van Hohenheim=used a stone to revive|Tanjiro Kamado=refused to give up on|Nana Shimura=passed her power to|Alphonse Elric=shielded and saved|Trisha Elric=welcomed home");
+add("b","Gol D. Roger=started a whole pirate era|Whitebeard=called everyone \"my children\"|Kushina Uzumaki=hugged the whole family|Rei Todoroki=brought the family together|Bulma=bought the family new gear|Sanji=cooked a feast|Winry Rockbell=upgraded everyone|Historia Reiss=became queen|Chi-Chi=made everyone train|Minato Namikaze=protected the village|Masaki Kurosaki=stood guard|Kie Kamado=made a warm home|Inko Midoriya=cheered everyone on|Maes Hughes=showed everyone family photos|Fugaku Uchiha=restored clan pride|Hiashi Hyuga=trained the family|Tanjuro Kamado=danced all night|Fubuki=called in her gang|Rem=never stopped working|Mikasa Ackerman=protected everyone");
+add("x","Frieren=remembered 1000 years of magic|Gojo Satoru=opened his Domain Expansion|Yuji Itadori=landed a Black Flash|Zenitsu Agatsuma=fell asleep and got serious|Asuka Langley=launched Unit 02");
+add("d","Carla Yeager=sacrificed herself|Portgas D. Rouge=gave everything for her child|Nico Olvia=stayed behind with the books|Shinji Ikari=refused to get in the robot");
+add("o","Shou Tucker=turned into a chimera|Grisha Yeager=injected|Maki Zenin=wiped out|Nina Tucker=played too rough with|Ging Freecss=abandoned|Power=betrayed|Ragyo Kiryuin=sacrificed|Atsuko Urameshi=forgot to feed|Denji=traded away|Misc=left");
+const pick=a=>a[Math.random()*a.length|0];
+const ORDER={b:0,x:0,d:1,k:2,h:2,s:2,o:2,r:3};
+module.exports=players=>{
+ const T=players.map(p=>({bonus:0,m:p.family.map(c=>({...c,val:c.power,dead:false}))}));
+ const scores=()=>T.map(t=>t.m.reduce((s,c)=>s+(c.dead?0:c.val),t.bonus));
+ const start=scores(),steps=[];
+ T.flatMap((t,ti)=>t.m.map((c,i)=>({t,ti,c,i,a:A[c.name]||["b","fought hard"],r:Math.random()})))
+ .sort((a,b)=>ORDER[a.a[0]]-ORDER[b.a[0]]||a.r-b.r).forEach(({t,ti,c,i,a:[type,text,roles]})=>{
+  if(c.dead)return;
+  let victim=null;
+  if("khs".includes(type)){
+   const foes=T.flatMap((x,vt)=>vt===ti?[]:x.m.map((y,vi)=>({y,vt,vi}))).filter(f=>!f.y.dead);
+   const liked=roles?foes.filter(f=>roles.includes(f.y.role[0])):foes;
+   victim=pick(liked.length?liked:foes);
+  }else if(type==="o"||type==="r"){
+   const mates=t.m.map((y,vi)=>({y,vt:ti,vi})).filter(f=>f.y!==c&&f.y.dead===(type==="r"));
+   victim=pick(mates);
   }
-  if(out.length)snap(`${c.name} (${t.name}) · ${c.ability}: ${out.join(", ")}`,ti,i);
- }
- return{steps,final:score()};
+  if("khsor".includes(type)&&!victim)return;
+  let effect;
+  if(type==="k"||type==="o"){victim.y.dead=true;effect="Eliminated";if(type==="o"){c.val+=30;effect+=", but +30";}}
+  if(type==="h"){const n=Math.ceil(victim.y.val/2);victim.y.val-=n;effect="−"+n;}
+  if(type==="s"){const n=Math.min(40,victim.y.val);victim.y.val-=n;c.val+=n;effect="Stole "+n;}
+  if(type==="r"){victim.y.dead=false;effect="Back in the fight";}
+  if(type==="b"){t.bonus+=40;effect="Family +40";}
+  if(type==="x"){effect="+"+c.val;c.val*=2;}
+  if(type==="d"){c.dead=true;t.bonus+=c.power+40;effect="Family +"+(c.power+40);}
+  steps.push({type,text,effect,who:[ti,i],target:victim&&[victim.vt,victim.vi],scores:scores(),dead:T.map(x=>x.m.map(y=>y.dead)),vals:T.map(x=>x.m.map(y=>y.val))});
+ });
+ return{start,steps,final:scores()};
 };

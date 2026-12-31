@@ -1,5 +1,4 @@
-// Line: Name|Anime|Power|Effects|Ability name|Image URL (optional, overrides the automatic image). Effects are described in public/fx.js
-// S shields the family, R revives, B15 bonus, M15 hurts a rival, X multiplies self, G gamble (0 or x2), C copies the strongest
+// Line: Name|Anime|Power|(unused)|(unused)|Image URL (optional). Abilities are in battle.js
 const data={
 mother:`Rei Todoroki|My Hero Academia|72|S1 H4|Ice Wall|
 Nana Shimura|My Hero Academia|82|R1 F4|One For All|
